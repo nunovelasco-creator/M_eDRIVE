@@ -53,6 +53,7 @@
 
 ### Publicações recentes / Recent releases
 
+- [v2.11.28](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.28) — 2026-12-16
 - [v2.11.27](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.27) — 2026-12-16
 - [v2.11.26](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.26) — 2026-12-16
 - [Catálogo de instalação](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/catalog)

@@ -60,7 +60,7 @@ const { DidReader } = require('./kit/dids');
 const { t: translate, plural } = require('./kit/i18n');
 const { RangeModel, curve, powerCheck, powerTrusted } = require('./range');
 const startLive = require('./live');
-const { correctedPercent } = require('./m-offset');
+const { correctedPercent, displayPercentText } = require('./m-offset');
 const startBattery12 = require('./battery12');
 const { linkQueue } = require('./linkqueue');
 const { watchCondition, isParked } = require('./kit/condition');
@@ -1163,6 +1163,7 @@ mgu.run({
             G.panel(cv, t, 768, 44, 380, 468, 'Charge');
             const shownSoc = correctedPercent(d.soc, settings.get('mSocOffset'));
             battery(cv, t, 796, 101, 300, 106, shownSoc);
+            cv.text('SOH ' + displayPercentText(d.soh, settings.get('mSohOffset')), 940, 239, 22, t.dim, { font: 'bold', align: 'center' });
             const ss = G.isNum(shownSoc) ? G.fmt(shownSoc, 0) : '--';
             const sw = cv.text(ss, 940, 296, 92, G.isNum(d.soc) ? t.text : t.dim, { font: 'num', align: 'center' });
             cv.text('%', 950 + sw / 2, 296, 34, t.dim, { font: 'bold' });
@@ -1414,6 +1415,9 @@ mgu.run({
             // ---- where the power goes now
             const x0 = 788, w0 = 788;
             const ex = G.panel(cv, t, x0, 44, w0, 468, 'Where the power goes now').h - 468;   // (room below the page: rows spread, range at the bottom)
+            const charge = displayPercentText(d.soc, settings.get('mSocOffset'));
+            const health = displayPercentText(d.soh, settings.get('mSohOffset'));
+            cv.text('SOC ' + charge + '  |  SOH ' + health, x0 + w0 - 24, 76, 20, t.dim, { font: 'bold', align: 'right' });
             const base = model.auxRate(d.ambient, k, false).rate * k;
             // the climate: measured from the battery or the climate unit's figures (live.js) when there are, else the estimate
             // (the measurement holds the seat and wheel heating too: they have rows of their own)
@@ -1472,7 +1476,7 @@ mgu.run({
             if (page >= pg.length) { page = 0; actionLabel(); }
             if (isLive(pg[page])) {
                 const own = d;
-                d = lv.draw(pg[page], cv, t);
+                d = lv.draw(pg[page], cv, t, own.soc);
                 if (pg[page] === 'battery') renderHealth(cv, t, own, 24, 44, 560, 468);
             }
             else if (pg[page] === 'diag') renderDiagAll(cv, t, d);
@@ -1489,6 +1493,9 @@ mgu.run({
         // every screen refresh (60 fps) with the GPU renderer; 2 fps in software (PNG frames)
         ctx.loop('MAIN', 2, render);
         settings.onChange((k) => {
+            if ((k === 'mSocOffset' || k === 'mSohOffset') && ui.isVisible('MAIN')) {
+                render().catch((e) => log.warn('offset refresh: ' + e));
+            }
             if (k === 'poll') schedule();
             if (k === 'diagPage' || k === 'hybrid') actionLabel();
             // switched to or from fully electric: an engine speed seen before says nothing now

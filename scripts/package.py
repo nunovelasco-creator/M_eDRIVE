@@ -23,7 +23,7 @@ with tarfile.open(pkg, "r:gz") as a:
     assert manifest["name"] == "edrive" and manifest["version"] == "2.11.26"
     assert manifest["mguAppStartType"] == "autostart"
     expected_icon = icon.read_bytes()
-    assert hashlib.sha256(expected_icon).hexdigest() == "a434aefbc184947d096574bd3c5548fef4c59e62396b2663ecae230b13db65c7"
+    assert hashlib.sha256(expected_icon).hexdigest() == "8b03a3f722d35672ebfd8e376a9b39d706bdea722455b81a7df907d29a122985"
     assert a.extractfile("package/rhmiData/variantGroups/Common/images/edrive_icon.png").read() == expected_icon
     widget_icons = [n for n in names if n.endswith("/edrive_widget_icon.png")]
     assert widget_icons and all(a.extractfile(n).read() == expected_icon for n in widget_icons)

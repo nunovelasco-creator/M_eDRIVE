@@ -842,7 +842,7 @@ module.exports = function live(ctx, sh) {
     }
 
     /** Battery: its power now (left; Battery health under it is eDrive's, main.js: 24, 360, 560, 152) and every cell. */
-    function renderBattery(cv, t, d) {
+    function renderBattery(cv, t, d, fallbackSoc) {
 
         // ---- every cell's voltage: the lowest and highest marked, scaled to the spread; the cells' temperature. A battery
         // unit without a voltage per cell: the lowest and highest cell's voltage and / or charge (a fully electric car's
@@ -873,7 +873,9 @@ module.exports = function live(ctx, sh) {
             ct && G.isNum(ct.min) && G.isNum(ct.max) ? G.fmt(T(ct.min), 0) + ' - ' + G.fmt(T(ct.max), 0) + ' ' + tU() : '');
         cv.text('Charge', r, 112, 18, t.dim, { font: 'bold', spacing: 0.3, align: 'right' });
         const pc = cv.text('%', r, 148, 20, t.dim, { font: 'bold', align: 'right' });
-        cv.text(G.isNum(d.soc) ? G.fmt(correctedPercent(d.soc, settings.get('mSocOffset')), 1) : '--', r - pc - 6, 148, 32, d.stale && d.stale.soc ? t.dim : t.text, { font: 'bold', align: 'right' });
+        const rawSoc = G.isNum(d.soc) ? d.soc : fallbackSoc;
+        const shownSoc = correctedPercent(rawSoc, settings.get('mSocOffset'));
+        cv.text(G.isNum(shownSoc) ? G.fmt(shownSoc, 1) : '--', r - pc - 6, 148, 32, d.stale && d.stale.soc ? t.dim : t.text, { font: 'bold', align: 'right' });
         if (G.isNum(d.soc)) cv.text('~' + G.fmt(d.soc / 100 * (sh.fullKwh ? sh.fullKwh() : settings.get('designKwh')), 1) + ' kWh', r, 172, 16, t.dim, { align: 'right' });
         if (cells) {
             // bars: from a floor below the lowest cell, so the differences show
@@ -1177,10 +1179,10 @@ module.exports = function live(ctx, sh) {
             }
         },
         /** Draws page `name`; returns the data it showed. */
-        draw(name, cv, t) {
+        draw(name, cv, t, fallbackSoc) {
             drawn(); pageDrawT = Date.now();
             const d = data();
-            ({ battery: renderBattery, unit: renderUnit, scan: renderScan })[name](cv, t, d);
+            ({ battery: renderBattery, unit: renderUnit, scan: renderScan })[name](cv, t, d, fallbackSoc);
             return d;
         },
         /**

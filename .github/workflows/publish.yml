@@ -1,0 +1,51 @@
+name: Build and publish M_edrive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/edrive/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - '.github/workflows/publish.yml'
+permissions:
+  contents: write
+concurrency:
+  group: m-edrive-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: cauliflowermossgrape/idrive7-apps
+          ref: f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80
+          path: .upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test offsets and original eDrive regressions
+        run: |
+          node tests/test_offsets.js
+          for f in apps/edrive/*.js; do node --check "$f"; done
+          python scripts/prepare_build.py .upstream
+          cd .upstream
+          node kit/tools/test_edrive.js
+          python kit/tools/build.py --store-no-sdk edrive
+      - name: Verify package and catalog
+        run: python scripts/package.py .upstream
+      - name: Publish verified catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view catalog >/dev/null 2>&1; then
+            echo "Catalog already published. Use a new version/tag for future updates."
+            exit 0
+          fi
+          gh release create catalog release/* --target main --title "M_edrive 2.11.25" --notes "Based on eDrive 2.11.24. Two HV percentage-point display offsets, no BMW SDK. Physical MGU validation pending." --latest=false

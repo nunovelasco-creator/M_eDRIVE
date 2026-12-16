@@ -44,8 +44,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view catalog >/dev/null 2>&1; then
-            echo "Catalog already published. Use a new version/tag for future updates."
-            exit 0
+          tag=v2.11.26
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" release/edrive@2.11.26.tgz release/edrive.png --target "$GITHUB_SHA" --title "M_edrive 2.11.26" --notes "New M_edrive icon; original app functionality and HV offsets unchanged." --latest=false
           fi
-          gh release create catalog release/* --target main --title "M_edrive 2.11.25" --notes "Based on eDrive 2.11.24. Two HV percentage-point display offsets, no BMW SDK. Physical MGU validation pending." --latest=false
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          c = json.loads(Path("release/catalog.json").read_text())["components"][0]
+          assets = json.loads(subprocess.check_output(["gh","api","repos/nunovelasco-creator/M_eDRIVE/releases/tags/v2.11.26"]))["assets"]
+          names = {a["name"]: a for a in assets}
+          assert names[c["artifact"]["name"]]["digest"] == "sha256:" + c["artifact"]["sha256"]
+          assert names["edrive.png"]["digest"] == "sha256:" + c["iconSha256"]
+          PY
+          if gh release view catalog >/dev/null 2>&1; then
+            gh release upload catalog release/catalog.json --clobber
+          else
+            gh release create catalog release/catalog.json --target "$GITHUB_SHA" --title "M_edrive catalog" --latest=false
+          fi

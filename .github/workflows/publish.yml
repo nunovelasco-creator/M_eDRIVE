@@ -1,6 +1,10 @@
 name: M_eDRIVE - automatic upstream integration and publish
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish.yml'
   schedule:
     - cron: '31 6 * * *'
 permissions:

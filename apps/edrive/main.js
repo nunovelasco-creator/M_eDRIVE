@@ -1165,8 +1165,8 @@ mgu.run({
             battery(cv, t, 796, 101, 300, 106, shownSoc);
             cv.text('SOH ' + displayPercentText(d.soh, settings.get('mSohOffset')), 940, 239, 22, t.dim, { font: 'bold', align: 'center' });
             const ss = G.isNum(shownSoc) ? G.fmt(shownSoc, 0) : '--';
-            const sw = cv.text(ss, 940, 296, 92, G.isNum(d.soc) ? t.text : t.dim, { font: 'num', align: 'center' });
-            cv.text('%', 950 + sw / 2, 296, 34, t.dim, { font: 'bold' });
+            const sw = cv.text(ss, 940, 318, 92, G.isNum(d.soc) ? t.text : t.dim, { font: 'num', align: 'center' });
+            cv.text('%', 950 + sw / 2, 318, 34, t.dim, { font: 'bold' });
             // 12 V battery: resting ~12.4-12.8 V, 13.5-14.8 V while the DC/DC or alternator charges it
             const v = d.v12, vcol = !G.isNum(v) ? t.dim : v < 11.8 ? t.crit : v < 12.2 || v > 15.2 ? t.warn : t.text;
             const vw = cv.text(G.isNum(v) ? v.toFixed(2) + ' V' : '--', 1124, 340 + ey, 28, vcol, { font: 'bold', align: 'right' });

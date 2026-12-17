@@ -51,7 +51,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [6490a726](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6490a726c7eabc2b24f100beaa34b8bb32944995) — 2026-12-17
+- **Latest change on main:** [d8942f85](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d8942f85a9e96b3b9780f7b235039133390fe490) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_eDRIVE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_eDRIVE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_eDRIVE/actions)
 - **Recorded upstream baseline:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
@@ -71,6 +71,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [d8942f85](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d8942f85a9e96b3b9780f7b235039133390fe490) · 2026-12-17 — docs: use English-only README content and templates
 - [6490a726](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6490a726c7eabc2b24f100beaa34b8bb32944995) · 2026-12-17 — docs: use English-only README content and templates
 - [6d9a6f1b](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6d9a6f1b95195fb14e501841d6b5e9ff133b3163) · 2026-12-17 — docs: use English-only README content and templates
 - [264b4c77](https://github.com/nunovelasco-creator/M_eDRIVE/commit/264b4c77ef64ed6172c63a6722fb02de49ac4ae1) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
@@ -78,7 +79,6 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 - [75106827](https://github.com/nunovelasco-creator/M_eDRIVE/commit/7510682784dbdc9f397aa4286650abbec1bdb684) · 2026-12-16 — Move the Charge percentage lower without changing the SOH
 - [29d94fad](https://github.com/nunovelasco-creator/M_eDRIVE/commit/29d94fad0a4242f43fc14234dd6277b15a0bd2f0) · 2026-12-16 — Publish qualified local eDrive corrections without waiting for upstream
 - [af252813](https://github.com/nunovelasco-creator/M_eDRIVE/commit/af25281309ab378e6aaaf20425c252df30778431) · 2026-12-16 — Apply display offsets consistently and improve launcher focus visibility
-- [41795442](https://github.com/nunovelasco-creator/M_eDRIVE/commit/417954423d37062731ddabd3e8341b5be66e7fec) · 2026-12-16 — Serialize README and upstream documentation jobs to prevent concurrent writes
 
 <!-- M-DOCS:END -->
 

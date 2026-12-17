@@ -1,27 +1,27 @@
 # M_edrive
 
 <!-- M-DISTRIBUTION:BEGIN -->
-## Distribuição M_STORE / M_STORE distribution
+## M_STORE distribution
 
-**Estado verificado em 17-12-2026:** Versão **2.11.28** presente no catálogo central; ID `edrive`.
+**Status checked on 2026-12-17:** Version **2.11.28** is present in the central catalog (ID `edrive`).
 
-[Catálogo atual](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Estado da sincronização](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Política de integração e documentação](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
+[Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo não constitui validação física no MGU.
+The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-UPSTREAM-DOCS:BEGIN -->
-## M_eDRIVE — adaptação do projeto original
+## M_eDRIVE — adaptation of the original project
 
-**Origem:** [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [base aceite f4390c44b0ef](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
+**Upstream:** [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [accepted baseline f4390c44b0ef](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
-**Alterações específicas da nossa aplicação:** Nome e ícone próprios e offsets configuráveis de SOC/SOH em pontos percentuais, apenas na visualização. As leituras reais e os cálculos originais não são alterados.
+**M-specific changes:** Custom name and icon, plus configurable display-only SOC/SOH offsets in percentage points. Raw readings and original calculations remain unchanged.
 
-**Instalação da versão M:** [M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status). Não instalar simultaneamente a versão original com o mesmo ID.
+**Installing the M edition:** [M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status). Do not install the original edition with the same ID at the same time.
 
-### Descrição e imagens do autor original
+### Original author's description and screenshots
 
-> As imagens e instruções originais documentam o upstream; não são garantia de que o layout M ou a validação física sejam idênticos.
+> Original screenshots and instructions describe the upstream project; they do not establish identical M layouts or physical validation.
 
 - **eDrive** — For plug-in hybrids / EVs: real electric range that adapts to how your car is driven: the charge above the point where the engine starts, divided by what the car uses per km for driving (learned from electric-only driving, last ~60 km) plus what climate control and the on-board electrics draw per hour (heating when cold, A/C when hot, learned per outside-temperature band while standing or creeping with the engine off). Driving is learned per speed band (under 35, 35-60, 60-85, 85-110, over 110 km/h) and the range uses your current pace, so motorway driving shows less range than town. The climate's draw is also learned while driving (what it uses above the same speed with the climate off), seat and steering-wheel heating are counted from their levels, and an Energy page shows use per speed band, where the power goes now (driving, climate, seats, wheel, on-board, with the km each costs), the car's own power distribution figures and the HV battery temperature (also on the Range page). The climate draw costs range by the hour, so it costs more of it in slow traffic; the screen shows it in kW and the km it costs. Whether climate control is on comes from the car itself (ClimateMaster `statusClimateSystemOn`): switched off, only the on-board electrics (learned separately, typically 0.3 kW) are taken off and the range goes up; switched on, it goes down again (shown as CLIMATE ON / CLIMATE OFF, with A/C when the A/C button is on). Until it has learned, the range comes from the outside temperature (a full battery gives 50 km at 20 °C, 40-45 km at 10 °C, 30-38 km at 0 °C, 20-30 km at -10 °C, scaled to your own 20 °C range), shown with its low-high spread, battery health (SOH: how much a full charge holds compared to new, in % and kWh) and the energy in the battery now (kWh; the battery size when new is a setting, e.g. 12 kWh for a 330e / 530e, 24 kWh for an X5 45e). Also shows the last HV battery charge (+%, kWh, km added; a charge done while the head unit slept shows at the next start; one charge from plugging in until the car drives off, however often the car wakes during it) and the 12 V battery voltage. A charge log page lists every charge (date, % and kWh added, range added, cost from your electricity price, 0.25 €/kWh by default) with monthly / all-time totals and a 14-day chart. It finds the car's system by itself (or set Drive system): on a plug-in hybrid all of the above; on a fully electric car (BEV, made for the iX3 G08: found by itself when the battery unit reports more than 45 kWh usable, or set Drive system to Fully electric) the same pages without the engine: the range counts down to 0 % (or a set 5-20 %) and is learned from all driving, the charge comes from `E5CE` (the iX3 answers `DDBC` with zero bytes), the kWh per % and the health from the battery's own usable kWh (`E5C7`) against the usable kWh when new (74 kWh by default), the live power from `E54D` x `E561` (or a voltage estimated from the charge, shown with ~), the Battery page's cells from the lowest and highest cell's charge when no cell voltages answer, slow AC charges are logged too, and the engine and gearbox units are never asked (the iX3's identifiers, their scaling and the replies `test_edrive.js` uses come from the [OBDb](https://github.com/OBDb) captures of the [iX3](https://github.com/OBDb/BMW-iX3) and [iX](https://github.com/OBDb/BMW-iX), CC BY-SA 4.0); on a 48 V mild hybrid (no high-voltage battery, the 48 V battery answers) a page of its own with the 48 V battery's charge, voltage, power, health and temperature, the DC/DC converter's mode and both its sides, and the 12 V battery; on a car with neither, the 12 V battery: its state of charge as the DME's energy management keeps it (40AD) with the Ah left and the five values before it, the capacity registered in the DME (40A9), the voltage with what the battery is doing (CHARGING, REGEN when it charges while the car slows down, SUPPLYING while the alternator rests), the battery sensor's current and power or, on DMEs that give none (a G20 320i's answers 402B with all FF and refuses F442), the voltage of the last 2 minutes, health, temperature, the alternator's current and this drive's regen and charging time; a History page with the last hour's voltage and current (or charge) and the time the battery spent per charge band. The voltage keeps coming from the source that answered (F442, OBD 42, the gearbox unit, ...). Read-only; parked (not driven for 3 min, the page not used for 10 min) it stops reading so the car can sleep. Two writes, both off by default: the setting Battery Control at every start (plug-in hybrid) switches the car to Battery Control once each time it becomes ready to drive, as the car's eDrive button does, and only from Hybrid, the mode it starts in; a mode the driver chose is left as it is. The setting Sport at a low charge (plug-in hybrid) switches a plug-in hybrid from Electric or Hybrid to the Sport mode you pick once the charge falls to the level you set, once per drive, so some charge is kept for later. Charge and SOH are read from the battery control unit over UDS; a Diagnostics page shows the raw replies so the DIDs can be adjusted per model in `app.json`.
 
@@ -41,8 +41,8 @@ O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo 
 
 ![Original edrive screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80/docs/screens/edrive_12v_history.png)
 
-[Documentação e instruções originais completas](docs/upstream/README.md) · [Licença original](docs/upstream/LICENSE.original)
-[Documentação original mais recente — ainda não necessariamente integrada](docs/upstream/LATEST-ORIGINAL.md)
+[Full original documentation and instructions](docs/upstream/README.md) · [Original license](docs/upstream/LICENSE.original)
+[Latest original documentation — not necessarily integrated](docs/upstream/LATEST-ORIGINAL.md)
 
 <!-- M-UPSTREAM-DOCS:END -->
 
@@ -82,8 +82,8 @@ O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo 
 
 <!-- M-DOCS:END -->
 
-Independent MIT-licensed adaptation of [eDrive 2.11.24](https://github.com/cauliflowermossgrape/idrive7-apps/tree/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80/apps/edrive) for BMW MGU. Original author and translation credits are retained in LICENSE. Local version 2.11.26.
+Independent MIT-licensed adaptation of [eDrive 2.11.24](https://github.com/cauliflowermossgrape/idrive7-apps/tree/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80/apps/edrive) for BMW MGU. Original author and translation credits are retained in LICENSE. See the source and distribution versions above.
 
 Only changes: app/widget name, custom icon and two HV battery display calibration settings, SOC and SOH, in percentage points (-20 to +20, step 1, default 0). The raw diagnostic readings, range/capacity calculations, charge history, 12/48 V batteries, and driving-mode control remain unmodified. Correction never writes to the vehicle. Do not treat calibrated values as independent measurements. Original app ID `edrive` retained for compatibility and history; do not install both versions concurrently. Test parked.
 
-The app sources are in `apps/edrive`. The upstream build/runtime kit is pinned to commit `f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80`; never distribute BMW SDK files. This is a source snapshot, not an installable release until CI passes.
+The app sources are in `apps/edrive`. The upstream build/runtime kit is pinned to commit `f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80`; never distribute BMW SDK files. The source snapshot itself is not an installation package; use eligible packages in M_STORE.

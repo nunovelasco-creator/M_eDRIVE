@@ -63,6 +63,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent releases
 
+- [v2.11.29](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.29) — 2026-12-17
 - [v2.11.28](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.28) — 2026-12-16
 - [v2.11.27](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.27) — 2026-12-16
 - [v2.11.26](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.26) — 2026-12-16

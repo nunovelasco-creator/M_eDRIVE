@@ -47,38 +47,38 @@ O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo 
 <!-- M-UPSTREAM-DOCS:END -->
 
 <!-- M-DOCS:BEGIN -->
-## Estado atual / Current status
+## Current status
 
-> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+> Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Última alteração na main:** [264b4c77](https://github.com/nunovelasco-creator/M_eDRIVE/commit/264b4c77ef64ed6172c63a6722fb02de49ac4ae1) — 2026-12-17
-- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_eDRIVE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_eDRIVE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_eDRIVE/actions)
-- **Base upstream registada:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
+- **Latest change on main:** [6490a726](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6490a726c7eabc2b24f100beaa34b8bb32944995) — 2026-12-17
+- **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_eDRIVE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_eDRIVE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_eDRIVE/actions)
+- **Recorded upstream baseline:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
-### Versões no código / Source versions
+### Source versions
 
-| Componente | Versão | Fonte |
+| Component | Version | Source |
 |---|---|---|
-| M&#95;edrive | 2.11.28 | [Manifesto](https://github.com/nunovelasco-creator/M_eDRIVE/blob/main/apps/edrive/app.json) |
+| M&#95;edrive | 2.11.28 | [Manifest](https://github.com/nunovelasco-creator/M_eDRIVE/blob/main/apps/edrive/app.json) |
 
-### Publicações recentes / Recent releases
+### Recent releases
 
 - [v2.11.28](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.28) — 2026-12-16
 - [v2.11.27](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.27) — 2026-12-16
 - [v2.11.26](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/v2.11.26) — 2026-12-16
-- [Catálogo de instalação](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/catalog)
-- [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
+- [Installation catalog](https://github.com/nunovelasco-creator/M_eDRIVE/releases/tag/catalog)
+- [See versions actually available in M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status)
 
-### Histórico recente / Recent changes
+### Recent changes
 
+- [6490a726](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6490a726c7eabc2b24f100beaa34b8bb32944995) · 2026-12-17 — docs: use English-only README content and templates
+- [6d9a6f1b](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6d9a6f1b95195fb14e501841d6b5e9ff133b3163) · 2026-12-17 — docs: use English-only README content and templates
 - [264b4c77](https://github.com/nunovelasco-creator/M_eDRIVE/commit/264b4c77ef64ed6172c63a6722fb02de49ac4ae1) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
 - [09ef5f87](https://github.com/nunovelasco-creator/M_eDRIVE/commit/09ef5f870f10fb04b9901408f66c621b0af3f918) · 2026-12-16 — docs: mirror original application documentation
 - [75106827](https://github.com/nunovelasco-creator/M_eDRIVE/commit/7510682784dbdc9f397aa4286650abbec1bdb684) · 2026-12-16 — Move the Charge percentage lower without changing the SOH
 - [29d94fad](https://github.com/nunovelasco-creator/M_eDRIVE/commit/29d94fad0a4242f43fc14234dd6277b15a0bd2f0) · 2026-12-16 — Publish qualified local eDrive corrections without waiting for upstream
 - [af252813](https://github.com/nunovelasco-creator/M_eDRIVE/commit/af25281309ab378e6aaaf20425c252df30778431) · 2026-12-16 — Apply display offsets consistently and improve launcher focus visibility
 - [41795442](https://github.com/nunovelasco-creator/M_eDRIVE/commit/417954423d37062731ddabd3e8341b5be66e7fec) · 2026-12-16 — Serialize README and upstream documentation jobs to prevent concurrent writes
-- [ac22c3c4](https://github.com/nunovelasco-creator/M_eDRIVE/commit/ac22c3c47141420a3444bc908af099c7f2d10283) · 2026-12-16 — docs: mirror original application documentation
-- [79df75bc](https://github.com/nunovelasco-creator/M_eDRIVE/commit/79df75bc328d4f30d85505b90256fe8afd64b1d3) · 2026-12-16 — Mirror original README, instructions, media and attribution while retaining M modifications
 
 <!-- M-DOCS:END -->
 

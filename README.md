@@ -51,7 +51,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [b6c00dcf](https://github.com/nunovelasco-creator/M_eDRIVE/commit/b6c00dcf7d6a64a13311e4de6c86f0af676b24f9) — 2026-12-17
+- **Latest change on main:** [072ac4b8](https://github.com/nunovelasco-creator/M_eDRIVE/commit/072ac4b8b100ed9f84d46bbb140561d6df34a492) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_eDRIVE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_eDRIVE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_eDRIVE/actions)
 - **Recorded upstream baseline:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
@@ -59,7 +59,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 | Component | Version | Source |
 |---|---|---|
-| M&#95;edrive | 2.11.28 | [Manifest](https://github.com/nunovelasco-creator/M_eDRIVE/blob/main/apps/edrive/app.json) |
+| M&#95;edrive | 2.11.29 | [Manifest](https://github.com/nunovelasco-creator/M_eDRIVE/blob/main/apps/edrive/app.json) |
 
 ### Recent releases
 
@@ -71,14 +71,14 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [072ac4b8](https://github.com/nunovelasco-creator/M_eDRIVE/commit/072ac4b8b100ed9f84d46bbb140561d6df34a492) · 2026-12-17 — Apply user-approved premium M&#95;eDRIVE launcher icon &#40;2.11.29&#41;
+- [d3e9b3a8](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d3e9b3a84067e802b84ba733225177a813ecfa5e) · 2026-12-17 — docs: mirror original application documentation
 - [b6c00dcf](https://github.com/nunovelasco-creator/M_eDRIVE/commit/b6c00dcf7d6a64a13311e4de6c86f0af676b24f9) · 2026-12-17 — docs: mirror original application documentation
 - [97e8afe4](https://github.com/nunovelasco-creator/M_eDRIVE/commit/97e8afe483d98aaea9e46ff0ab5944bad6325d7b) · 2026-12-17 — docs: keep generated English strings safe in Python templates
 - [d8942f85](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d8942f85a9e96b3b9780f7b235039133390fe490) · 2026-12-17 — docs: use English-only README content and templates
 - [6490a726](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6490a726c7eabc2b24f100beaa34b8bb32944995) · 2026-12-17 — docs: use English-only README content and templates
 - [6d9a6f1b](https://github.com/nunovelasco-creator/M_eDRIVE/commit/6d9a6f1b95195fb14e501841d6b5e9ff133b3163) · 2026-12-17 — docs: use English-only README content and templates
 - [264b4c77](https://github.com/nunovelasco-creator/M_eDRIVE/commit/264b4c77ef64ed6172c63a6722fb02de49ac4ae1) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
-- [09ef5f87](https://github.com/nunovelasco-creator/M_eDRIVE/commit/09ef5f870f10fb04b9901408f66c621b0af3f918) · 2026-12-16 — docs: mirror original application documentation
-- [75106827](https://github.com/nunovelasco-creator/M_eDRIVE/commit/7510682784dbdc9f397aa4286650abbec1bdb684) · 2026-12-16 — Move the Charge percentage lower without changing the SOH
 
 <!-- M-DOCS:END -->
 

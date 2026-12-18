@@ -1,13 +1,24 @@
 # M_edrive
 
+<!-- M-PROJECT-UPDATE:BEGIN -->
+<img src="apps/edrive/icon.png" alt="M_eDRIVE launcher icon" width="144" />
+
+## Latest project update — 2026-12-18
+
+Configurable display-only SOC/SOH offsets in percentage points; raw HV readings and original calculations remain unchanged. The approved HD launcher was qualified in the source package 2.11.30; the central 2.11.31 package uses native-size artwork.
+
+[Approved HD icon master](https://github.com/nunovelasco-creator/M_STORE/blob/main/branding/hd-352/M_eDrive.png) · [Source history](https://github.com/nunovelasco-creator/M_eDRIVE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_eDRIVE/releases)
+<!-- M-PROJECT-UPDATE:END -->
+
+
 <!-- M-DISTRIBUTION:BEGIN -->
 ## M_STORE distribution
 
-**Status checked on 2026-12-17:** Version **2.11.28** is present in the central catalog (ID `edrive`).
+**Status checked on 2026-12-18:** **M_edrive 2.11.31** is present in the central catalog (installation ID `edrive`). Available in catalog. The central package version may differ from the source release; catalog inclusion does not itself establish physical validation.
 
 [Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
+The live catalog takes precedence over this dated snapshot.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-UPSTREAM-DOCS:BEGIN -->

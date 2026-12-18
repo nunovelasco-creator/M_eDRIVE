@@ -51,7 +51,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [7c98d4a9](https://github.com/nunovelasco-creator/M_eDRIVE/commit/7c98d4a9c3d6db78b6dab765acbe0bcc9743d23b) — 2026-12-17
+- **Latest change on main:** [01399377](https://github.com/nunovelasco-creator/M_eDRIVE/commit/013993774a3b4888fbec3ab18033a432d1e20433) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_eDRIVE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_eDRIVE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_eDRIVE/actions)
 - **Recorded upstream baseline:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
@@ -73,6 +73,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [01399377](https://github.com/nunovelasco-creator/M_eDRIVE/commit/013993774a3b4888fbec3ab18033a432d1e20433) · 2026-12-18 — docs: mirror original application documentation
 - [7c98d4a9](https://github.com/nunovelasco-creator/M_eDRIVE/commit/7c98d4a9c3d6db78b6dab765acbe0bcc9743d23b) · 2026-12-17 — docs: mirror original application documentation
 - [d467a7d9](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d467a7d99c69a6ca43963a6edb047e4faf196184) · 2026-12-17 — Qualify approved HD icon as new immutable 2.11.30 package
 - [fc604a24](https://github.com/nunovelasco-creator/M_eDRIVE/commit/fc604a245e8c600eb268ff675660a634bbb0b29f) · 2026-12-17 — Integrate approved M&#95;STORE HD 352px launcher icon
@@ -80,7 +81,6 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 - [d3e9b3a8](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d3e9b3a84067e802b84ba733225177a813ecfa5e) · 2026-12-17 — docs: mirror original application documentation
 - [b6c00dcf](https://github.com/nunovelasco-creator/M_eDRIVE/commit/b6c00dcf7d6a64a13311e4de6c86f0af676b24f9) · 2026-12-17 — docs: mirror original application documentation
 - [97e8afe4](https://github.com/nunovelasco-creator/M_eDRIVE/commit/97e8afe483d98aaea9e46ff0ab5944bad6325d7b) · 2026-12-17 — docs: keep generated English strings safe in Python templates
-- [d8942f85](https://github.com/nunovelasco-creator/M_eDRIVE/commit/d8942f85a9e96b3b9780f7b235039133390fe490) · 2026-12-17 — docs: use English-only README content and templates
 
 <!-- M-DOCS:END -->
 
